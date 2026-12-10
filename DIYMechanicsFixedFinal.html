@@ -383,27 +383,9 @@ function announceIssue() {
   }, 50);
 }
 
-issueSelect.addEventListener('change', announceIssue);
-issueSelect.addEventListener('keyup', announceIssue);
-
 issueSelect.addEventListener('keydown', function () {
-  setTimeout(announceIssue, 50);
-      document.getElementById('make').value = '';
-      document.getElementById('model').value = '';
- const issueSelect = document.getElementById('issue');
-const issueAnnouncement = document.getElementById('issue-announcement');
-
-function announceIssue() {
-  const selectedText =
-    issueSelect.options[issueSelect.selectedIndex].text;
-
-  issueAnnouncement.textContent = '';
-
-  setTimeout(() => {
-    issueAnnouncement.textContent =
-      `Selected issue ${selectedText}`;
-  }, 50);
-}});
+    setTimeout(announceIssue, 50);
+});
 
 issueSelect.addEventListener('change', announceIssue);
 issueSelect.addEventListener('input', announceIssue);
@@ -412,7 +394,21 @@ issueSelect.addEventListener('input', announceIssue);
       document.getElementById('results-intro').textContent =
         'Fill out the form and click “Get Recommendations” to see suggested video topics.';
 
+function clearForm() {
+    document.getElementById('year').value = '';
+    document.getElementById('make').value = '';
+    document.getElementById('model').value = '';
+    document.getElementById('issue').selectedIndex = 0;
+    document.getElementById('details').value = '';
 
+    document.getElementById('video-list').innerHTML = '';
+
+    document.getElementById('results-intro').textContent =
+        'Fill out the form and click "Get Recommendations" to see suggested video topics.';
+
+    document.getElementById('year-announcement').textContent = '';
+    document.getElementById('issue-announcement').textContent = '';
+}
     function getRecommendations() {
       const year = document.getElementById('year').value.trim();
       const make = document.getElementById('make').value.trim();
