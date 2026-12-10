@@ -387,12 +387,6 @@ issueSelect.addEventListener('keydown', function () {
     setTimeout(announceIssue, 50);
 });
 
-issueSelect.addEventListener('change', announceIssue);
-issueSelect.addEventListener('input', announceIssue);
-      document.getElementById('details').value = '';
-      document.getElementById('video-list').innerHTML = '';
-      document.getElementById('results-intro').textContent =
-        'Fill out the form and click “Get Recommendations” to see suggested video topics.';
 
 function clearForm() {
     document.getElementById('year').value = '';
